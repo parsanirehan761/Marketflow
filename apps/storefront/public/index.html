@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f2">
+    <meta name="description" content="Good things, grown close. Shop fresh groceries and thoughtful pantry staples from MarketFlow.">
+    <title>MarketFlow — Good things, grown close</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%231d563d'/%3E%3Cpath d='M11 28V15l9 7 9-7v13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/styles.css?v=1">
+    <script src="/app.js?v=1" type="module"></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span class="announcement-sparkle">✳</span>
+      <span>Fresh finds, right on time. <strong>Free delivery over ₹499</strong></span>
+      <span class="announcement-right">A little better, every day <span aria-hidden="true">↗</span></span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="MarketFlow home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 24V10l9 7 9-7v14" /></svg></span>
+        <span>market<span>flow</span><small>good things, grown close</small></span>
+      </a>
+      <div class="location-pill"><span class="location-pin" aria-hidden="true">⌖</span><span><small>DELIVERING TO</small><strong>Brooklyn, NY <span>⌄</span></strong></span></div>
+      <form class="search-form" id="search-form" role="search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label class="sr-only" for="search-input">Search groceries</label>
+        <input id="search-input" name="q" type="search" placeholder="Search your good stuff..." autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </form>
+      <nav class="header-actions" aria-label="Main actions">
+        <button class="icon-button account-button" id="account-button" type="button" aria-label="Your account"><span aria-hidden="true">♙</span></button>
+        <button class="icon-button wishlist-button" id="wishlist-button" type="button" aria-label="Wishlist" aria-pressed="false"><span aria-hidden="true">♡</span></button>
+        <button class="cart-button" id="open-cart" type="button" aria-label="Open shopping bag">
+          <span class="bag-icon" aria-hidden="true">▱</span><span>My bag</span><b id="cart-count">0</b>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero page-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> A fresher kind of everyday</div>
+          <h1 id="hero-title">Good things,<br><em>grown close.</em></h1>
+          <p>Little-batch goodness from the farms, makers and kitchens just around the corner.</p>
+          <a class="button button-dark" href="#shop">Shop the good stuff <span aria-hidden="true">↗</span></a>
+          <div class="hero-proof">
+            <div class="proof-avatars" aria-hidden="true"><i>R</i><i>M</i><i>A</i><i>+</i></div>
+            <span><strong>12k+</strong> happy neighborhood tables</span>
+          </div>
+          <span class="hero-doodle doodle-left" aria-hidden="true">✳</span>
+        </div>
+        <div class="hero-art" aria-label="A colorful basket of fresh market produce" role="img">
+          <div class="hero-sun"></div>
+          <div class="hero-sticker"><span>good<br>by nature</span><b>✳</b></div>
+          <div class="produce produce-one" aria-hidden="true">🥭</div>
+          <div class="produce produce-two" aria-hidden="true">🥑</div>
+          <div class="produce produce-three" aria-hidden="true">🍓</div>
+          <div class="produce produce-four" aria-hidden="true">🍋</div>
+          <div class="produce produce-five" aria-hidden="true">🥬</div>
+          <div class="hero-caption"><span>Picked this morning</span><b>01 / 04</b></div>
+          <span class="hero-doodle doodle-right" aria-hidden="true">✺</span>
+        </div>
+      </section>
+
+      <section class="promise-strip page-shell" aria-label="Our promises">
+        <div><span class="promise-icon">✳</span><span><strong>Good from the ground up</strong><small>Thoughtful sourcing, always</small></span></div>
+        <div><span class="promise-icon">◷</span><span><strong>At your door, right on time</strong><small>Local delivery, 30–60 min</small></span></div>
+        <div><span class="promise-icon">♡</span><span><strong>Kind to your everyday</strong><small>Good food, fair prices</small></span></div>
+      </section>
+
+      <section class="shop-section page-shell" id="shop">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span></span> The neighborhood edit</div><h2>Fresh picks for <em>you.</em></h2></div>
+          <a class="text-link" href="#products">See everything <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="category-row" id="categories" role="group" aria-label="Filter by category">
+          <button class="category-chip active" type="button" data-category="">Everything <span>✳</span></button>
+        </div>
+        <div class="product-toolbar">
+          <p id="result-count" aria-live="polite">Finding the good stuff...</p>
+          <label class="sort-control">Sort by
+            <select id="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <div class="product-grid" id="products" aria-live="polite"></div>
+        <div class="load-error" id="load-error" hidden>
+          <p>We couldn’t reach the market just now.</p><button class="button button-outline" id="retry-products" type="button">Try again</button>
+        </div>
+      </section>
+
+      <section class="editorial page-shell">
+        <div class="editorial-illustration" aria-hidden="true"><span>🍯</span><i>✳</i><b>good<br>inside</b></div>
+        <div class="editorial-copy">
+          <div class="eyebrow"><span></span> Meet your new pantry staple</div>
+          <h2>Small batch.<br><em>Big good energy.</em></h2>
+          <p>Made with a little more care, from people who care a lot. Get to know the makers behind your everyday favorites.</p>
+          <a class="text-link" href="#shop">Meet the makers <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="editorial-scribble" aria-hidden="true">for the<br>love of good</span>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/" aria-label="MarketFlow home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 24V10l9 7 9-7v14" /></svg></span><span>market<span>flow</span><small>good things, grown close</small></span></a>
+        <p>Good food, good people, a little closer to home.</p>
+      </div>
+      <div class="footer-links"><strong>Come on in</strong><a href="#shop">Shop all</a><a href="#shop">Our story</a><a href="#shop">Find a store</a></div>
+      <div class="footer-links"><strong>Here to help</strong><a href="#shop">Delivery info</a><a href="#shop">FAQs</a><a href="#shop">Get in touch</a></div>
+      <div class="footer-newsletter"><strong>A good note, now and then.</strong><p>Seasonal finds and small joys. No noise.</p><form id="newsletter-form"><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" placeholder="Your email address"><button aria-label="Subscribe" type="submit">↗</button></form></div>
+      <div class="footer-bottom"><span>© 2026 MarketFlow. Good things ahead.</span><span>Made with care, close to home <b>✳</b></span></div>
+    </footer>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Your shopping bag" aria-hidden="true">
+      <div class="drawer-header"><div><div class="eyebrow"><span></span> The good stuff</div><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button class="close-button" id="close-cart" type="button" aria-label="Close shopping bag">×</button></div>
+      <p class="delivery-note" id="delivery-note">A little more and delivery is on us ✳</p>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span>🧺</span><h3>Your bag feels a little light.</h3><p>Let’s find something lovely for it.</p><button class="button button-dark" id="continue-shopping" type="button">Find the good stuff</button></div>
+      <div class="cart-summary" id="cart-summary">
+        <div><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+        <div><span>Delivery</span><strong id="cart-shipping">Free</strong></div>
+        <div class="total-row"><span>Total</span><strong id="cart-total">₹0</strong></div>
+        <button class="button button-dark checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">↗</span></button>
+        <small>Taxes included · Safe and secure checkout</small>
+      </div>
+    </aside>
+
+    <dialog class="checkout-dialog" id="checkout-dialog">
+      <form id="checkout-form">
+        <div class="dialog-heading"><div><div class="eyebrow"><span></span> Almost yours</div><h2>Where should we <em>bring it?</em></h2></div><button class="close-button" id="close-checkout" type="button" aria-label="Close checkout">×</button></div>
+        <label>Your name<input name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Alex Morgan"></label>
+        <label>Phone number<input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9 ()-]{8,20}" placeholder="+91 98765 43210"></label>
+        <label>Street address<input name="address" autocomplete="street-address" required minlength="5" maxlength="200" placeholder="12 Green Lane, Apt 4"></label>
+        <div class="form-row"><label>City<input name="city" autocomplete="address-level2" required minlength="2" maxlength="80" placeholder="Mumbai"></label><label>Postal code<input name="postalCode" autocomplete="postal-code" required pattern="[a-zA-Z0-9 -]{4,12}" placeholder="400001"></label></div>
+        <div class="payment-note"><span>◉</span><span><strong>Cash on delivery</strong><small>Pay when your good things arrive.</small></span></div>
+        <p class="form-error" id="checkout-error" role="alert" hidden></p>
+        <button class="button button-dark checkout-submit" type="submit">Place my order <span id="checkout-total"></span></button>
+        <small class="checkout-disclaimer">Demo checkout · No payment details are collected.</small>
+      </form>
+    </dialog>
+
+    <dialog class="success-dialog" id="success-dialog">
+      <button class="close-button success-close" id="close-success" type="button" aria-label="Close order confirmation">×</button>
+      <div class="success-icon">✳</div><div class="eyebrow"><span></span> It’s happening</div><h2>Good things are <em>on the way.</em></h2>
+      <p>Your order <strong id="success-order-number"></strong> is confirmed. We’ll have it packed with care.</p>
+      <div class="success-order-total"><span>Order total</span><strong id="success-total"></strong></div>
+      <button class="button button-dark" id="done-order" type="button">Back to the market</button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

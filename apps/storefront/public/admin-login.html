@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#14221d">
+    <title>Admin secure sign in — MarketFlow</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/auth.css">
+    <script src="/auth.js" type="module"></script>
+  </head>
+  <body class="auth-page auth-admin" data-audience="admin">
+    <main class="auth-layout">
+      <aside class="auth-story">
+        <a class="auth-brand" href="/"><span class="auth-brand-mark">m</span><span>marketflow<small>CONTROL CENTER</small></span></a>
+        <div class="admin-orbit" aria-hidden="true"><span>MF</span><i></i><b></b><em></em></div>
+        <div class="story-copy"><span class="story-kicker">PLATFORM OPERATIONS</span><h1>One view.<br><em>Every moving part.</em></h1><p>MarketFlow administration is a restricted workspace. Every session is verified and audited.</p></div>
+        <span class="story-foot">Protected workspace <b>◈</b></span>
+      </aside>
+      <section class="auth-content" aria-labelledby="auth-title">
+        <a class="back-link" href="/">← MarketFlow home</a>
+        <div class="auth-panel">
+          <div class="security-label"><span>◈</span> RESTRICTED ACCESS <span class="secure-dot"></span></div>
+          <span class="form-kicker">MARKETFLOW CONTROL CENTER</span>
+          <h2 id="auth-title">Admin <em>sign in.</em></h2>
+          <p class="auth-lede">Use your provisioned administrator account and authenticator code.</p>
+          <form class="auth-form" id="auth-form" novalidate>
+            <label>Admin email<input name="email" type="email" autocomplete="username" required maxlength="254" placeholder="admin@marketflow.com"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="Your secure password"></label>
+            <label>Authenticator code<input name="otp" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="6-digit code"></label>
+            <button class="auth-submit" type="submit"><span data-submit-label>Verify and continue</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-error" id="auth-error" role="alert" hidden></p>
+          <section class="auth-session" id="auth-session" hidden>
+            <div class="session-avatar" aria-hidden="true">◈</div><h3>Secure session established.</h3><p id="session-name"></p>
+            <p class="session-note">Your admin session expires after 30 minutes of session lifetime.</p>
+            <button class="auth-submit" id="sign-out" type="button">Sign out <span aria-hidden="true">↗</span></button>
+          </section>
+          <p class="admin-policy"><b>Admins are provisioned privately.</b> There is no public admin registration. MFA is required for every login.</p>
+          <div class="portal-links"><a href="/login">Customer sign in</a><a href="/seller/login">Seller workspace</a><a href="/delivery/login">Delivery operations</a></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

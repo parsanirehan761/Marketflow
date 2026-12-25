@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <title>Delivery partner sign in — MarketFlow</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/auth.css">
+    <script src="/auth.js" type="module"></script>
+  </head>
+  <body class="auth-page auth-delivery" data-audience="delivery">
+    <main class="auth-layout">
+      <aside class="auth-story">
+        <a class="auth-brand" href="/"><span class="auth-brand-mark">m</span><span>marketflow<small>DELIVERY PARTNER</small></span></a>
+        <div class="delivery-route" aria-hidden="true"><div class="route-line"></div><span class="route-pin pin-one">⌖</span><span class="route-pin pin-two">⌖</span><span class="route-bag">▱</span><i>✳</i></div>
+        <div class="story-copy"><span class="story-kicker">GOOD THINGS, ON THE MOVE</span><h1>Your route.<br><em>Your neighborhood.</em></h1><p>Help good things find their way home, one thoughtful delivery at a time.</p></div>
+        <span class="story-foot">Made for the people who make it happen <b>↗</b></span>
+      </aside>
+      <section class="auth-content" aria-labelledby="auth-title">
+        <a class="back-link" href="/">← MarketFlow home</a>
+        <div class="auth-panel">
+          <div class="auth-mobile-brand"><span class="auth-brand-mark">m</span><span>marketflow <small>DELIVERY</small></span></div>
+          <span class="form-kicker">YOUR NEXT GOOD ROUTE</span>
+          <h2 id="auth-title">Hello, <em>neighbor.</em></h2>
+          <p class="auth-lede">Sign in to your partner account or apply to deliver with us.</p>
+          <div class="mode-switch" role="group" aria-label="Delivery partner account option">
+            <button type="button" class="mode-button active" data-mode-choice="login">Sign in</button>
+            <button type="button" class="mode-button" data-mode-choice="apply">Apply to deliver</button>
+          </div>
+          <form class="auth-form" id="auth-form" novalidate>
+            <label class="optional-field" data-field="displayName" hidden>Your name<input name="displayName" autocomplete="name" minlength="2" maxlength="100" placeholder="Alex Morgan"></label>
+            <label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="At least 12 characters"></label>
+            <label class="optional-field" data-field="phone" hidden>Phone number<input name="phone" type="tel" autocomplete="tel" minlength="8" maxlength="20" placeholder="+91 98765 43210"></label>
+            <button class="auth-submit" type="submit"><span data-submit-label>Sign in to delivery</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-error" id="auth-error" role="alert" hidden></p>
+          <section class="auth-session" id="auth-session" hidden>
+            <div class="session-avatar" aria-hidden="true">↗</div><h3 id="session-title">Partner session active.</h3><p id="session-name"></p>
+            <p class="session-note">Delivery partner access is subject to verification and approval.</p>
+            <button class="auth-submit" id="sign-out" type="button">Sign out <span aria-hidden="true">↗</span></button>
+          </section>
+          <p class="admin-policy">Delivery partners are <b>approved before assignments are available.</b></p>
+          <div class="portal-links"><a href="/login">Customer sign in</a><a href="/seller/login">Seller workspace</a><a href="/admin/login">Admin access</a></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

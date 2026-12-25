@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f2">
+    <title>Customer sign in — MarketFlow</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/auth.css">
+    <script src="/auth.js" type="module"></script>
+  </head>
+  <body class="auth-page auth-customer" data-audience="customer">
+    <main class="auth-layout">
+      <aside class="auth-story">
+        <a class="auth-brand" href="/"><span class="auth-brand-mark">m</span><span>marketflow<small>good things, grown close</small></span></a>
+        <div class="story-produce" aria-hidden="true"><span>🥭</span><span>🥑</span><span>🍓</span><span>🥬</span></div>
+        <div class="story-copy"><span class="story-kicker">YOUR NEIGHBORHOOD MARKET</span><h1>Good food.<br><em>Good to have you.</em></h1><p>Pick up where you left off. Your neighborhood favorites are waiting.</p></div>
+        <span class="story-foot">Fresh finds, right on time <b>✳</b></span>
+      </aside>
+      <section class="auth-content" aria-labelledby="auth-title">
+        <a class="back-link" href="/">← Back to the market</a>
+        <div class="auth-panel">
+          <div class="auth-mobile-brand"><span class="auth-brand-mark">m</span><span>marketflow</span></div>
+          <span class="form-kicker">A LITTLE GOODNESS AWAITS</span>
+          <h2 id="auth-title">Welcome <em>back.</em></h2>
+          <p class="auth-lede">Sign in for a smoother, more personal market run.</p>
+          <div class="mode-switch" role="group" aria-label="Account option">
+            <button type="button" class="mode-button active" data-mode-choice="login">Sign in</button>
+            <button type="button" class="mode-button" data-mode-choice="register">Create account</button>
+          </div>
+          <form class="auth-form" id="auth-form" novalidate>
+            <label class="optional-field" data-field="displayName" hidden>Your name<input name="displayName" autocomplete="name" minlength="2" maxlength="100" placeholder="Alex Morgan"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128" placeholder="At least 12 characters"></label>
+            <button class="auth-submit" type="submit"><span data-submit-label>Sign in to your account</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="auth-error" id="auth-error" role="alert" hidden></p>
+          <section class="auth-session" id="auth-session" hidden>
+            <div class="session-avatar" aria-hidden="true">✳</div><h3>You’re signed in.</h3><p id="session-name"></p>
+            <p class="session-note">Your customer session is active in this browser.</p>
+            <button class="auth-submit" id="sign-out" type="button">Sign out <span aria-hidden="true">↗</span></button>
+          </section>
+          <p class="auth-terms">By continuing, you agree to our <a href="/">Terms</a> and <a href="/">Privacy Policy</a>.</p>
+          <div class="portal-links"><span>Running a store?</span><a href="/seller/login">Seller sign in</a><a href="/delivery/login">Delivery partner</a></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

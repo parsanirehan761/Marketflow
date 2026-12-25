@@ -1,0 +1,19 @@
+{
+  "name": "marketflow",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A modular commerce platform learning project",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --env-file=.env apps/api/src/server.mjs",
+    "dev": "node --env-file=.env --watch apps/api/src/server.mjs",
+    "test": "node --test",
+    "check": "node --check apps/api/src/server.mjs && node --check apps/api/src/database.mjs && node --check apps/api/src/auth.mjs && node --check apps/api/src/provision-admin.mjs && node --check apps/storefront/public/app.js && node --check apps/storefront/public/auth.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
